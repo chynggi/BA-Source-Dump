@@ -265,7 +265,8 @@ enum BattleCalculationStat : int {
 
 enum StatTransType : int {
 	SpecialTransStat = 0,
-	TSATransStat = 1
+	TSATransStat = 1,
+	SumSynergyBulletType = 2
 }
 
 enum BattleDialogType : int {
@@ -334,7 +335,8 @@ enum ContentType : int {
 	MultiFloorRaid = 21,
 	MinigameDefense = 22,
 	InteractiveWorldRaid = 23,
-	PermanentRaid = 24
+	PermanentRaid = 24,
+	TacticalRelay = 25
 }
 
 enum StageDifficulty : int {
@@ -377,7 +379,9 @@ enum ParcelType : int {
 	ProductBattlePass = 28,
 	ProductSelect = 29,
 	SNSPost = 30,
-	ProductDailyRecord = 31
+	ProductDailyRecord = 31,
+	StudentFrame = 32,
+	ProductStreakRecord = 33
 }
 
 enum StatType : int {
@@ -474,7 +478,15 @@ enum StatType : int {
 	EffectiveDamagedRatio = 90,
 	NormalDamagedRatio = 91,
 	ResistDamagedRatio = 92,
-	Max = 93
+	AddDamageRatioSynergyBulletType = 93,
+	AddStreetTerrainFactor = 94,
+	AddOutdoorTerrainFactor = 95,
+	AddIndoorTerrainFactor = 96,
+	EnhanceResistDamageRate = 97,
+	ReduceResistDamagedRate = 98,
+	AddSummonedObstacleDamagedRatio = 99,
+	DamagedRatio_Obstacle = 100,
+	Max = 101
 }
 
 enum Rarity : int {
@@ -562,7 +574,11 @@ enum MailType : int {
 	PaymentCenterMonthly = 32,
 	PaymentCenterBattlePass = 33,
 	PaymentCenterDailyRecord = 34,
-	ExpiryProductDailyRecordItem = 35
+	ExpiryProductDailyRecordItem = 35,
+	ExpiryStreakRecordItem = 36,
+	ExpirySeasonRecordItem = 37,
+	PaymentCenterStreakRecord = 38,
+	ExpiryGlobalAttendanceItem = 39
 }
 
 enum StarGoalType : int {
@@ -571,7 +587,9 @@ enum StarGoalType : int {
 	Clear = 2,
 	GetBoxes = 3,
 	ClearTimeInSec = 4,
-	AllyBaseDamage = 5
+	AllyBaseDamage = 5,
+	UsedTurn = 6,
+	LeftHitPoint = 7
 }
 
 enum RewardTag : int {
@@ -597,7 +615,9 @@ enum RewardTag : int {
 	ConquestErosionPenalty = 19,
 	GemBonus = 20,
 	GemPaid = 21,
-	ConquestTileConquer = 22
+	ConquestTileConquer = 22,
+	Mileage = 23,
+	TacticalRelayWave = 24
 }
 
 enum FieldConditionType : int {
@@ -746,7 +766,10 @@ enum OpenConditionContent : int {
 	MiniGameCCG = 57,
 	Main_L_1_5 = 58,
 	Main_SNS = 59,
-	PermanentRaid = 60
+	PermanentRaid = 60,
+	MinigameJanken = 61,
+	TacticalRelay = 62,
+	Engrave = 63
 }
 
 enum RecipeType : int {
@@ -759,7 +782,8 @@ enum RecipeType : int {
 	SelectionItem = 6,
 	WeaponTranscendence = 7,
 	SelectRecruit = 8,
-	CharacterPotential = 9
+	CharacterPotential = 9,
+	EngraveOpen = 10
 }
 
 enum ScenarioBGType : int {
@@ -778,7 +802,9 @@ enum ScenarioCharacterAction : int {
 	FalldownRight = 4,
 	Stiff = 5,
 	Hophop = 6,
-	Jump = 7
+	Jump = 7,
+	FalldownLeftAuto = 8,
+	FalldownRightAuto = 9
 }
 
 enum DialogCategory : int {
@@ -861,7 +887,9 @@ enum DialogCategory : int {
 	UIAttendanceEvent21 = 76,
 	UIEventClueSearch = 77,
 	UIWorkAronaWatering = 78,
-	UIWorkCoexist_PlanaWatchPot = 79
+	UIWorkCoexist_PlanaWatchPot = 79,
+	UIAttendanceEvent22 = 80,
+	UITacticalRelay = 81
 }
 
 enum DialogType : int {
@@ -4023,7 +4051,9 @@ enum Club : int {
 	FreeTradeCartel = 54,
 	NicomediasTroop = 55,
 	PublishingDepartment = 56,
-	FoxSquad = 57
+	FoxSquad = 57,
+	DivingClub = 58,
+	Class183 = 59
 }
 
 enum School : int {
@@ -4043,7 +4073,8 @@ enum School : int {
 	ETC = 13,
 	Tokiwadai = 14,
 	Sakugawa = 15,
-	Highlander = 16
+	Highlander = 16,
+	Odyssey = 17
 }
 
 enum AcademyMessageConditions : int {
@@ -4065,6 +4096,22 @@ enum SpoilerPopupType : int {
 	Default = 1,
 	Warning = 2,
 	WarningNoGo = 3
+}
+
+enum SquadType : int {
+	None = 0,
+	Main = 1,
+	Support = 2,
+	TSS = 3
+}
+
+enum ApcSynergyTriggerType : int {
+	CharacterId = 0,
+	WeaponType = 1,
+	School = 2,
+	Club = 3,
+	PersonalityId = 4,
+	Tags = 5
 }
 
 enum ArenaRewardType : int {
@@ -4106,7 +4153,15 @@ enum EchelonType : int {
 	Field = 23,
 	MultiFloorRaid = 24,
 	MinigameDefense = 25,
-	PermanentRaid = 26
+	PermanentRaid = 26,
+	TacticalRelay = 27,
+	TacticalRelayExplosion = 28,
+	TacticalRelayPierce = 29,
+	TacticalRelayMystic = 30,
+	TacticalRelaySonic = 31,
+	TacticalRelayChemical = 32,
+	WeekDungeonChaserD = 33,
+	WeekDungeonChaserE = 34
 }
 
 enum AssistRewardType : int {
@@ -4154,7 +4209,8 @@ enum MissionCategory : int {
 	DailySudden = 9,
 	DailyFixed = 10,
 	EventFixed = 11,
-	WelcomeMission = 12
+	WelcomeMission = 12,
+	CharacterAdaptationMission = 13
 }
 
 enum MissionResetType : int {
@@ -4360,7 +4416,13 @@ enum MissionCompleteConditionType : int {
 	Reset_WorldRaidSpecificBossClear = 186,
 	Reset_WorldRaidActivateCoreCount = 187,
 	Reset_WorldRaidActivateUSBCount = 188,
-	Reset_EnterUICount = 189
+	Reset_EnterUICount = 189,
+	Reset_JankenClearCount = 190,
+	Reset_JankenEquipmentTierCheckCount = 191,
+	Reset_JankenGetSpecificScore = 192,
+	Reset_SpecificTacticalRelayWaveClear = 193,
+	Achieve_ClearTacticalRelayCount = 194,
+	Achieve_EngraveLevelUpCount = 195
 }
 
 enum Nation : int {
@@ -4490,6 +4552,14 @@ enum HexaUnitGrade : int {
 enum TacticEnvironment : int {
 	None = 0,
 	WarFog = 1
+}
+
+enum GrowthReturnType : int {
+	None = 0,
+	ExpItemReturn = 1,
+	ExpCreditReturn = 2,
+	EquipmentExpItemReturn = 3,
+	EquipmentCreditReturn = 4
 }
 
 enum ProductionStep : int {
@@ -4631,13 +4701,6 @@ enum StatLevelUpType : int {
 	TimeAttack = 4
 }
 
-enum SquadType : int {
-	None = 0,
-	Main = 1,
-	Support = 2,
-	TSS = 3
-}
-
 enum EquipmentCategory : int {
 	Unable = 0,
 	Exp = 1,
@@ -4751,7 +4814,26 @@ enum EquipmentOptionType : int {
 	EnhanceChemicalRate_Base = 91,
 	EnhanceChemicalRate_Coefficient = 92,
 	EnhanceCompositeArmorRate_Base = 93,
-	EnhanceCompositeArmorRate_Coefficient = 94
+	EnhanceCompositeArmorRate_Coefficient = 94,
+	AddStreetTerrainFactor_Base = 95,
+	AddOutdoorTerrainFactor_Base = 96,
+	AddIndoorTerrainFactor_Base = 97,
+	ReduceResistDamagedRate_Base = 98,
+	AddSummonedObstacleDamagedRatio_Base = 99,
+	EnhanceExDamageRate_Base = 100,
+	EnhanceBasicsDamageRate_Base = 101,
+	AddDamageRatioSynergyBulletType_Base = 102
+}
+
+enum Difficulty : int {
+	Normal = 0,
+	Hard = 1,
+	VeryHard = 2,
+	Hardcore = 3,
+	Extreme = 4,
+	Insane = 5,
+	Torment = 6,
+	Lunatic = 7
 }
 
 enum PotentialStatBonusRateType : int {
@@ -4932,18 +5014,8 @@ enum ItemCategory : int {
 	InvisibleToken = 9,
 	BattlePass = 10,
 	ProductSelect = 11,
-	ProductDailyRecord = 12
-}
-
-enum Difficulty : int {
-	Normal = 0,
-	Hard = 1,
-	VeryHard = 2,
-	Hardcore = 3,
-	Extreme = 4,
-	Insane = 5,
-	Torment = 6,
-	Lunatic = 7
+	ProductDailyRecord = 12,
+	ProductStreakRecord = 13
 }
 
 enum RaidBossGroupType : int {
@@ -4961,7 +5033,8 @@ enum RaidBossGroupType : int {
 	EN0006 = 11,
 	EN0010 = 12,
 	EN0013 = 13,
-	EN0022 = 14
+	EN0022 = 14,
+	EN0023 = 15
 }
 
 enum EmblemCategory : int {
@@ -4993,6 +5066,14 @@ enum EmblemCheckPassType : int {
 	Favor = 2,
 	Story = 3,
 	Potential = 4
+}
+
+enum NodeGrade : int {
+	Start = 0,
+	Normal = 1,
+	Rare = 2,
+	Unique = 3,
+	KeyStone = 4
 }
 
 enum EventContentBuffFindRule : int {
@@ -5128,7 +5209,8 @@ enum EventContentType : int {
 	MiniGameCCG = 40,
 	Concentration = 41,
 	InteractiveWorldRaid = 42,
-	ClueSearch = 43
+	ClueSearch = 43,
+	MinigameJanken = 44
 }
 
 enum MeetupConditionType : int {
@@ -5154,7 +5236,8 @@ enum EventTargetType : int {
 	AccountLevelExpIncrease = 7,
 	Raid = 8,
 	EliminateRaid = 9,
-	MultiFloorRaid = 10
+	MultiFloorRaid = 10,
+	TacticalRelay = 11
 }
 
 enum EventNotifyType : int {
@@ -5163,7 +5246,8 @@ enum EventNotifyType : int {
 	RaidSeasonManager = 2,
 	TimeAttackDungeonSeasonManage = 3,
 	EliminateRaidSeasonManage = 4,
-	MultiFloorRaidSeasonManage = 5
+	MultiFloorRaidSeasonManage = 5,
+	TacticalRelaySeasonManage = 6
 }
 
 enum EventContentScenarioConditionType : int {
@@ -5199,7 +5283,9 @@ enum WeekDungeonType : int {
 	ChaserB = 2,
 	ChaserC = 3,
 	FindGift = 4,
-	Blood = 5
+	Blood = 5,
+	ChaserD = 6,
+	ChaserE = 7
 }
 
 enum SchoolDungeonType : int {
@@ -5423,7 +5509,8 @@ enum DisplayGroupType : int {
 	MinigameUndercover = 8,
 	MinigameShooting = 9,
 	MinigameRoad = 10,
-	MinigameCCG = 11
+	MinigameCCG = 11,
+	MinigameJanken = 12
 }
 
 enum WebAPIErrorLevel : int {
@@ -5590,6 +5677,24 @@ enum DreamMakerVoiceCondition : int {
 	Success = 2,
 	Perfect = 3,
 	DailyResult = 4
+}
+
+enum JankenStageType : int {
+	None = 0,
+	Story = 1,
+	Normal = 2,
+	Challenge = 3
+}
+
+enum JankenVoiceCondition : int {
+	None = 0,
+	WinTurn = 1,
+	LoseTurn = 2,
+	DrawTurn = 3,
+	WinTurnSpecial = 4,
+	LoseTurnSpecial = 5,
+	WinBattle = 6,
+	LoseBattle = 7
 }
 
 enum RoadPuzzleRailTileType : int {
@@ -5819,7 +5924,9 @@ enum PurchaseSourceType : int {
 	ProductBattlePass = 3,
 	ProductSelect = 4,
 	ProductGooglePoint = 5,
-	ProductDailyRecord = 6
+	ProductDailyRecord = 6,
+	ProductStreakRecord = 7,
+	ProductPickupPackage_UseGlobal = 8
 }
 
 enum ProductCategory : int {
@@ -5831,7 +5938,20 @@ enum ProductCategory : int {
 	TimeLimit = 5,
 	BattlePass = 6,
 	GooglePoint = 7,
-	DailyRecord = 8
+	DailyRecord = 8,
+	StreakRecord = 9,
+	PackagePickup = 10,
+	PackageDaily = 11,
+	PackageWeekly = 12,
+	PackageMonthly = 13,
+	GemLimited = 14,
+	TimeLimit2 = 15,
+	TimeLimit3 = 16,
+	TimeLimit4 = 17,
+	Stepup1 = 18,
+	Stepup2 = 19,
+	SpecialSupport = 20,
+	Stepup3 = 21
 }
 
 enum ProductDisplayTag : int {
@@ -5840,12 +5960,31 @@ enum ProductDisplayTag : int {
 	Hot = 2,
 	Sale = 3,
 	Limited = 4,
-	Free = 5
+	Free = 5,
+	Recommend = 6
 }
 
 enum ProductSaleType : int {
 	Limited = 0,
 	SaleDay = 1
+}
+
+enum RecommendPageType : int {
+	Package = 0,
+	Gem = 1,
+	Monthly = 2,
+	SelectSecretStone = 3
+}
+
+enum ProductGroupType : int {
+	None = 0,
+	Recommend = 1,
+	TimeLimit = 2,
+	Package = 3,
+	Monthly = 4,
+	Gem = 5,
+	Stepup = 6,
+	SpecialSupport = 7
 }
 
 enum ShopFilterType : int {
@@ -5879,7 +6018,7 @@ enum ShopFilterType : int {
 	SchoolTotalTicket = 27,
 	SRT = 28,
 	Highlander = 29,
-	ShopFilterDUMMY_3 = 30,
+	Odyssey = 30,
 	ShopFilterDUMMY_4 = 31,
 	ShopFilterDUMMY_5 = 32,
 	ShopFilterDUMMY_6 = 33,
@@ -5936,7 +6075,15 @@ enum GachaDisplayTag : int {
 	LimitedThreeStar = 8,
 	Revival = 9,
 	SelectLimited = 10,
-	NewbieDateLimited = 11
+	NewbieDateLimited = 11,
+	Unowned = 12,
+	SelectRecruitNotForSale = 13
+}
+
+enum WishListConfig : int {
+	NotUse = 0,
+	UseToggle = 1,
+	UseFixed = 2
 }
 
 enum ShopPurchasePopupType : int {
@@ -5973,7 +6120,8 @@ enum ShortcutContentType : int {
 	SchoolDungeon = 10,
 	Academy = 11,
 	Mission = 12,
-	MultiFloorRaid = 13
+	MultiFloorRaid = 13,
+	TacticalRelay = 14
 }
 
 enum StickerGetConditionType : int {
@@ -6067,6 +6215,46 @@ enum GetStickerConditionType : int {
 	Achieve_StickerGetCondition_ClearFindGiftAndBloodDungeonCount = 75
 }
 
+enum FrameCategory : int {
+	None = 0,
+	Default = 1,
+	Mission = 2,
+	GroupStory = 3,
+	Event = 4,
+	MainStory = 5,
+	Favor = 6,
+	Boss = 7,
+	Etc = 8,
+	Etc_Anniversary = 9,
+	MultiFloorRaid = 10,
+	Potential = 11,
+	BattlePass = 12
+}
+
+enum FrameDisplayType : int {
+	Always = 0,
+	Time = 1,
+	Favor = 2,
+	Potential = 3
+}
+
+enum FrameCheckPassType : int {
+	None = 0,
+	Default = 1,
+	Favor = 2,
+	Story = 3,
+	Potential = 4
+}
+
+enum TacticalRelayStageType : int {
+	None = 0,
+	Explosion = 1,
+	Pierce = 2,
+	Mystic = 3,
+	Sonic = 4,
+	Chemical = 5
+}
+
 enum TimeAttackDungeonType : int {
 	None = 0,
 	Defense = 1,
@@ -6101,7 +6289,8 @@ enum TutorialFailureContentType : int {
 	Conquest = 6,
 	EliminateRaid = 7,
 	MultiFloorRaid = 8,
-	InteractiveWorldRaid = 9
+	InteractiveWorldRaid = 9,
+	TacticalRelay = 10
 }
 
 enum CVPrintType : int {
@@ -6205,6 +6394,17 @@ table AniEventData {
 	IntParam: int; // index 0x2
 	FloatParam: float; // index 0x3
 	StringParam: string; // index 0x4
+}
+
+table AppIconExcelTable {
+	DataList: [AppIconExcel]; // index 0x0
+}
+
+table AppIconExcel {
+	AppIconID: int; // index 0x0
+	StartDate: string; // index 0x1
+	EndDate: string; // index 0x2
+	AppIconName: string; // index 0x3
 }
 
 table BattleExcelTable {
@@ -6394,103 +6594,106 @@ table ConstCombatExcel {
 	ShowBufficonExtraPassiveSkill: bool; // index 0x5
 	ShowBufficonLeaderSkill: bool; // index 0x6
 	ShowBufficonGroundPassiveSkill: bool; // index 0x7
-	SuppliesConditionStringId: string; // index 0x8
-	PublicSpeechBubbleOffsetX: float; // index 0x9
-	PublicSpeechBubbleOffsetY: float; // index 0xA
-	PublicSpeechBubbleOffsetZ: float; // index 0xB
-	ShowRaidListCount: int; // index 0xC
-	MaxRaidTicketCount: long; // index 0xD
-	MaxRaidBossSkillSlot: long; // index 0xE
-	EngageTimelinePath: string; // index 0xF
-	EngageWithSupporterTimelinePath: string; // index 0x10
-	VictoryTimelinePath: string; // index 0x11
-	TimeLimitAlarm: long; // index 0x12
-	EchelonMaxCommonCost: int; // index 0x13
-	EchelonInitCommonCost: int; // index 0x14
-	SkillSlotCoolTime: long; // index 0x15
-	EnemyRegenCost: long; // index 0x16
-	ChampionRegenCost: long; // index 0x17
-	PlayerRegenCostDelay: long; // index 0x18
-	CrowdControlFactor: long; // index 0x19
-	RaidOpenScenarioId: string; // index 0x1A
-	EliminateRaidOpenScenarioId: string; // index 0x1B
-	DefenceConstA: long; // index 0x1C
-	DefenceConstB: long; // index 0x1D
-	DefenceConstC: long; // index 0x1E
-	DefenceConstD: long; // index 0x1F
-	AccuracyConstA: long; // index 0x20
-	AccuracyConstB: long; // index 0x21
-	AccuracyConstC: long; // index 0x22
-	AccuracyConstD: long; // index 0x23
-	CriticalConstA: long; // index 0x24
-	CriticalConstB: long; // index 0x25
-	CriticalConstC: long; // index 0x26
-	CriticalConstD: long; // index 0x27
-	MaxGroupBuffLevel: int; // index 0x28
-	EmojiDefaultTime: int; // index 0x29
-	TimeLineActionRotateSpeed: long; // index 0x2A
-	BodyRotateSpeed: long; // index 0x2B
-	NormalTimeScale: long; // index 0x2C
-	FastTimeScale: long; // index 0x2D
-	BulletTimeScale: long; // index 0x2E
-	UIDisplayDelayAfterSkillCutIn: long; // index 0x2F
-	UseInitialRangeForCoverMove: bool; // index 0x30
-	SlowTimeScale: long; // index 0x31
-	AimIKMinDegree: float; // index 0x32
-	AimIKMaxDegree: float; // index 0x33
-	MinimumClearTime: int; // index 0x34
-	MinimumClearLevelGap: int; // index 0x35
-	CheckCheaterMaxUseCostNonArena: int; // index 0x36
-	CheckCheaterMaxUseCostArena: int; // index 0x37
-	AllowedMaxTimeScale: long; // index 0x38
-	RandomAnimationOutput: long; // index 0x39
-	SummonedTeleportDistance: long; // index 0x3A
-	ArenaMinimumClearTime: int; // index 0x3B
-	WORLDBOSSBATTLELITTLE: long; // index 0x3C
-	WORLDBOSSBATTLELITTLETw: long; // index 0x3D
-	WORLDBOSSBATTLELITTLEAsia: long; // index 0x3E
-	WORLDBOSSBATTLELITTLENa: long; // index 0x3F
-	WORLDBOSSBATTLELITTLEGlobal: long; // index 0x40
-	WORLDBOSSBATTLEMIDDLE: long; // index 0x41
-	WORLDBOSSBATTLEMIDDLETw: long; // index 0x42
-	WORLDBOSSBATTLEMIDDLEAsia: long; // index 0x43
-	WORLDBOSSBATTLEMIDDLENa: long; // index 0x44
-	WORLDBOSSBATTLEMIDDLEGlobal: long; // index 0x45
-	WORLDBOSSBATTLEHIGH: long; // index 0x46
-	WORLDBOSSBATTLEHIGHTw: long; // index 0x47
-	WORLDBOSSBATTLEHIGHAsia: long; // index 0x48
-	WORLDBOSSBATTLEHIGHNa: long; // index 0x49
-	WORLDBOSSBATTLEHIGHGlobal: long; // index 0x4A
-	WORLDBOSSBATTLEVERYHIGH: long; // index 0x4B
-	WORLDBOSSBATTLEVERYHIGHTw: long; // index 0x4C
-	WORLDBOSSBATTLEVERYHIGHAsia: long; // index 0x4D
-	WORLDBOSSBATTLEVERYHIGHNa: long; // index 0x4E
-	WORLDBOSSBATTLEVERYHIGHGlobal: long; // index 0x4F
-	WorldRaidAutoSyncTermSecond: long; // index 0x50
-	WorldRaidBossHpDecreaseTerm: long; // index 0x51
-	WorldRaidBossParcelReactionDelay: long; // index 0x52
-	RaidRankingJumpMinimumWaitingTime: long; // index 0x53
-	EffectTeleportDistance: float; // index 0x54
-	AuraExitThresholdMargin: long; // index 0x55
-	TSAInteractionDamageFactor: long; // index 0x56
-	VictoryInteractionRate: long; // index 0x57
-	EchelonExtensionEngageTimelinePath: string; // index 0x58
-	EchelonExtensionEngageWithSupporterTimelinePath: string; // index 0x59
-	EchelonExtensionVictoryTimelinePath: string; // index 0x5A
-	EchelonExtensionEchelonMaxCommonCost: int; // index 0x5B
-	EchelonMaxOverloadCost: long; // index 0x5C
-	EchelonExtensionMaxOverloadCost: long; // index 0x5D
-	EchelonExtensionEchelonInitCommonCost: int; // index 0x5E
-	EchelonExtensionCostRegenRatio: long; // index 0x5F
-	EchelonOverloadCostRegenRatio: long; // index 0x60
-	EchelonExtensionOverloadCostRegenRatio: long; // index 0x61
-	CheckCheaterMaxUseCostMultiFloorRaid: int; // index 0x62
-	ExcessiveTouchCheckTime: float; // index 0x63
-	ExcessiveTouchCheckCount: int; // index 0x64
-	CampaignAlertPopupLevelGap: int; // index 0x65
-	MoveCorrectionSkipRatio: int; // index 0x66
-	ObstacleColliderHeightJumpable: float; // index 0x67
-	ObstacleColliderHeightNotJumpable: float; // index 0x68
+	ShowBufficonApcSynergyPassiveSkill: bool; // index 0x8
+	SuppliesConditionStringId: string; // index 0x9
+	PublicSpeechBubbleOffsetX: float; // index 0xA
+	PublicSpeechBubbleOffsetY: float; // index 0xB
+	PublicSpeechBubbleOffsetZ: float; // index 0xC
+	ShowRaidListCount: int; // index 0xD
+	MaxRaidTicketCount: long; // index 0xE
+	MaxRaidBossSkillSlot: long; // index 0xF
+	EngageTimelinePath: string; // index 0x10
+	EngageWithSupporterTimelinePath: string; // index 0x11
+	VictoryTimelinePath: string; // index 0x12
+	TimeLimitAlarm: long; // index 0x13
+	EchelonMaxCommonCost: int; // index 0x14
+	EchelonInitCommonCost: int; // index 0x15
+	SkillSlotCoolTime: long; // index 0x16
+	EnemyRegenCost: long; // index 0x17
+	ChampionRegenCost: long; // index 0x18
+	PlayerRegenCostDelay: long; // index 0x19
+	PlayerAutoUseStartDelay: long; // index 0x1A
+	CrowdControlFactor: long; // index 0x1B
+	RaidOpenScenarioId: string; // index 0x1C
+	EliminateRaidOpenScenarioId: string; // index 0x1D
+	DefenceConstA: long; // index 0x1E
+	DefenceConstB: long; // index 0x1F
+	DefenceConstC: long; // index 0x20
+	DefenceConstD: long; // index 0x21
+	AccuracyConstA: long; // index 0x22
+	AccuracyConstB: long; // index 0x23
+	AccuracyConstC: long; // index 0x24
+	AccuracyConstD: long; // index 0x25
+	CriticalConstA: long; // index 0x26
+	CriticalConstB: long; // index 0x27
+	CriticalConstC: long; // index 0x28
+	CriticalConstD: long; // index 0x29
+	MaxGroupBuffLevel: int; // index 0x2A
+	EmojiDefaultTime: int; // index 0x2B
+	TimeLineActionRotateSpeed: long; // index 0x2C
+	BodyRotateSpeed: long; // index 0x2D
+	NormalTimeScale: long; // index 0x2E
+	FastTimeScale: long; // index 0x2F
+	BulletTimeScale: long; // index 0x30
+	UIDisplayDelayAfterSkillCutIn: long; // index 0x31
+	UseInitialRangeForCoverMove: bool; // index 0x32
+	SlowTimeScale: long; // index 0x33
+	AimIKMinDegree: float; // index 0x34
+	AimIKMaxDegree: float; // index 0x35
+	MinimumClearTime: int; // index 0x36
+	MinimumClearLevelGap: int; // index 0x37
+	CheckCheaterMaxUseCostNonArena: int; // index 0x38
+	CheckCheaterMaxUseCostArena: int; // index 0x39
+	AllowedMaxTimeScale: long; // index 0x3A
+	RandomAnimationOutput: long; // index 0x3B
+	SummonedTeleportDistance: long; // index 0x3C
+	ArenaMinimumClearTime: int; // index 0x3D
+	WORLDBOSSBATTLELITTLE: long; // index 0x3E
+	WORLDBOSSBATTLELITTLETw: long; // index 0x3F
+	WORLDBOSSBATTLELITTLEAsia: long; // index 0x40
+	WORLDBOSSBATTLELITTLENa: long; // index 0x41
+	WORLDBOSSBATTLELITTLEGlobal: long; // index 0x42
+	WORLDBOSSBATTLEMIDDLE: long; // index 0x43
+	WORLDBOSSBATTLEMIDDLETw: long; // index 0x44
+	WORLDBOSSBATTLEMIDDLEAsia: long; // index 0x45
+	WORLDBOSSBATTLEMIDDLENa: long; // index 0x46
+	WORLDBOSSBATTLEMIDDLEGlobal: long; // index 0x47
+	WORLDBOSSBATTLEHIGH: long; // index 0x48
+	WORLDBOSSBATTLEHIGHTw: long; // index 0x49
+	WORLDBOSSBATTLEHIGHAsia: long; // index 0x4A
+	WORLDBOSSBATTLEHIGHNa: long; // index 0x4B
+	WORLDBOSSBATTLEHIGHGlobal: long; // index 0x4C
+	WORLDBOSSBATTLEVERYHIGH: long; // index 0x4D
+	WORLDBOSSBATTLEVERYHIGHTw: long; // index 0x4E
+	WORLDBOSSBATTLEVERYHIGHAsia: long; // index 0x4F
+	WORLDBOSSBATTLEVERYHIGHNa: long; // index 0x50
+	WORLDBOSSBATTLEVERYHIGHGlobal: long; // index 0x51
+	WorldRaidAutoSyncTermSecond: long; // index 0x52
+	WorldRaidBossHpDecreaseTerm: long; // index 0x53
+	WorldRaidBossParcelReactionDelay: long; // index 0x54
+	RaidRankingJumpMinimumWaitingTime: long; // index 0x55
+	EffectTeleportDistance: float; // index 0x56
+	AuraExitThresholdMargin: long; // index 0x57
+	TSAInteractionDamageFactor: long; // index 0x58
+	VictoryInteractionRate: long; // index 0x59
+	EchelonExtensionEngageTimelinePath: string; // index 0x5A
+	EchelonExtensionEngageWithSupporterTimelinePath: string; // index 0x5B
+	EchelonExtensionVictoryTimelinePath: string; // index 0x5C
+	EchelonExtensionEchelonMaxCommonCost: int; // index 0x5D
+	EchelonMaxOverloadCost: long; // index 0x5E
+	EchelonExtensionMaxOverloadCost: long; // index 0x5F
+	EchelonExtensionEchelonInitCommonCost: int; // index 0x60
+	EchelonExtensionCostRegenRatio: long; // index 0x61
+	EchelonOverloadCostRegenRatio: long; // index 0x62
+	EchelonExtensionOverloadCostRegenRatio: long; // index 0x63
+	CheckCheaterMaxUseCostMultiFloorRaid: int; // index 0x64
+	ExcessiveTouchCheckTime: float; // index 0x65
+	ExcessiveTouchCheckCount: int; // index 0x66
+	CampaignAlertPopupLevelGap: int; // index 0x67
+	MoveCorrectionSkipRatio: int; // index 0x68
+	ObstacleColliderHeightJumpable: float; // index 0x69
+	ObstacleColliderHeightNotJumpable: float; // index 0x6A
+	CheckCheaterMaxUseCostTacticalRelay: int; // index 0x6B
 }
 
 table ConstCommonExcelTable {
@@ -6613,6 +6816,28 @@ table ConstMinigameCCGExcel {
 	AlternativeCardImagePath: string; // index 0x17
 }
 
+table ConstMinigameJankenExcelTable {
+	DataList: [ConstMinigameJankenExcel]; // index 0x0
+}
+
+table ConstMinigameJankenExcel {
+	TimeLimitPerTurn: int; // index 0x0
+	MaxDamageRate: int; // index 0x1
+	DamageCurveCoefficient: float; // index 0x2
+	DrawConstantAttack: int; // index 0x3
+	DrawConstantBlock: int; // index 0x4
+	WinSceneRate: int; // index 0x5
+	LoseSceneRate: int; // index 0x6
+	EnemyAppearRate: int; // index 0x7
+	PlayerSpAtkConditionRate: int; // index 0x8
+	EnemySpAtkConditionRate: int; // index 0x9
+	ATGGroggyFixedDamage: int; // index 0xA
+	MaxSkillCost: int; // index 0xB
+	TimeLimitQTE: int; // index 0xC
+	StageOutroTimeOffset: int; // index 0xD
+	UIBossHpBarCount: int; // index 0xE
+}
+
 table ConstMinigameRoadPuzzleExcelTable {
 	DataList: [ConstMinigameRoadPuzzleExcel]; // index 0x0
 }
@@ -6724,6 +6949,7 @@ table ConstStrategyExcel {
 	MultiSweepPresetSelectStageMaxCount: int; // index 0x16
 	MultiSweepPresetMaxSweepCount: int; // index 0x17
 	MultiSweepPresetSelectParcelMaxCount: int; // index 0x18
+	TacticalRelayEchelonCount: int; // index 0x19
 }
 
 table CouponStuffExcelTable {
@@ -7642,6 +7868,13 @@ table AccountLevelExcel {
 	CloseInterval: int; // index 0x4
 	APAutoChargeMax: long; // index 0x5
 	NeedReportEvent: bool; // index 0x6
+	PlusExpProductMonthlyId1: [long]; // index 0x7
+	PlusExpRatio1: long; // index 0x8
+	PlusExpIconName1: string; // index 0x9
+	PlusExpProductMonthlyId2: [long]; // index 0xA
+	PlusExpRatio2: long; // index 0xB
+	PlusExpIconName2: string; // index 0xC
+	PlusExpIconName3: string; // index 0xD
 }
 
 table AccountLevelRewardExcel {
@@ -7660,6 +7893,44 @@ table AlertPopupExcel {
 	SpoilerPopupTitle: uint; // index 0x4
 	SpoilerPopupDescription: uint; // index 0x5
 	PopupType: SpoilerPopupType; // index 0x6
+}
+
+table ApcSlotDefineExcel {
+	ApcSlotDefineId: long; // index 0x0
+	ApcSlotAmount: int; // index 0x1
+	ApcSlotSquadType01: [SquadType]; // index 0x2
+	ApcSlotStartCooltime01: int; // index 0x3
+	ApcSlotCooltime01: int; // index 0x4
+	ApcSlotSquadType02: [SquadType]; // index 0x5
+	ApcSlotStartCooltime02: int; // index 0x6
+	ApcSlotCooltime02: int; // index 0x7
+	ApcSlotSquadType03: [SquadType]; // index 0x8
+	ApcSlotStartCooltime03: int; // index 0x9
+	ApcSlotCooltime03: int; // index 0xA
+	ApcSlotSquadType04: [SquadType]; // index 0xB
+	ApcSlotStartCooltime04: int; // index 0xC
+	ApcSlotCooltime04: int; // index 0xD
+	ApcSynergyId: long; // index 0xE
+	AddCostRule: string; // index 0xF
+	StatType01: StatType; // index 0x10
+	StatAdd01: long; // index 0x11
+	StatMultiply01: long; // index 0x12
+	StatType02: StatType; // index 0x13
+	StatAdd02: long; // index 0x14
+	StatMultiply02: long; // index 0x15
+	StatType03: StatType; // index 0x16
+	StatAdd03: long; // index 0x17
+	StatMultiply03: long; // index 0x18
+}
+
+table ApcSynergySettingExcel {
+	Id: long; // index 0x0
+	ApcSynergyGroupId: long; // index 0x1
+	TriggerType: ApcSynergyTriggerType; // index 0x2
+	TriggerValue: [string]; // index 0x3
+	TriggerValueCount: [long]; // index 0x4
+	PassiveSkillGroupId: [string]; // index 0x5
+	PassiveSkillLevel: [long]; // index 0x6
 }
 
 table ArenaLevelSectionExcel {
@@ -8110,6 +8381,71 @@ table CharacterAcademyTagsExcel {
 	ZoneWhiteListTags: [Tag]; // index 0x5
 }
 
+table CharacterAdaptationExcel {
+	SeasonId: long; // index 0x0
+	AdaptationCharacterId: long; // index 0x1
+	ChooseBtnPath: string; // index 0x2
+	ProgressOrder: long; // index 0x3
+	AdaptationMissionStepCount: long; // index 0x4
+	CharacterStepGrowthGroupId: long; // index 0x5
+}
+
+table CharacterAdaptationGrowthReturnExcel {
+	Id: long; // index 0x0
+	GrowthReturnType: GrowthReturnType; // index 0x1
+	ReturnStep: long; // index 0x2
+	ReturnDivideUnit: long; // index 0x3
+	ReturnParcelType: ParcelType; // index 0x4
+	ReturnParcelId: long; // index 0x5
+	ReturnParcelAmount: int; // index 0x6
+}
+
+table CharacterAdaptationMissionExcel {
+	SeasonId: long; // index 0x0
+	CharacterId: long; // index 0x1
+	Id: long; // index 0x2
+	Category: MissionCategory; // index 0x3
+	IsLegacy: bool; // index 0x4
+	Step: int; // index 0x5
+	Description: uint; // index 0x6
+	ToastDisplayType: MissionToastDisplayConditionType; // index 0x7
+	ToastImagePath: string; // index 0x8
+	ShortcutUI: [string]; // index 0x9
+	CompleteConditionType: MissionCompleteConditionType; // index 0xA
+	CompleteConditionCount: long; // index 0xB
+	CompleteConditionParameter: [long]; // index 0xC
+	CompleteConditionParameterTag: [Tag]; // index 0xD
+	MissionRewardParcelType: [ParcelType]; // index 0xE
+	MissionRewardParcelId: [long]; // index 0xF
+	MissionRewardAmount: [int]; // index 0x10
+}
+
+table CharacterAdaptationSeasonExcel {
+	Id: long; // index 0x0
+	Enabled: bool; // index 0x1
+	StartDate: string; // index 0x2
+	EndDate: string; // index 0x3
+	IconOrder: long; // index 0x4
+	LobbyBannerImage: string; // index 0x5
+}
+
+table CharacterAdaptationStepGrowthExcel {
+	Id: long; // index 0x0
+	GroupId: long; // index 0x1
+	MissionStep: long; // index 0x2
+	CharacterLevel: long; // index 0x3
+	EquipSlot1Tier: long; // index 0x4
+	EquipSlot1Level: long; // index 0x5
+	EquipSlot2Tier: long; // index 0x6
+	EquipSlot2Level: long; // index 0x7
+	EquipSlot3Tier: long; // index 0x8
+	EquipSlot3Level: long; // index 0x9
+	ExSkillLevel: long; // index 0xA
+	PublicSkillLevel: long; // index 0xB
+	PassiveSkillLevel: long; // index 0xC
+	ExtraPassiveSkillLevel: long; // index 0xD
+}
+
 table CharacterAIExcel {
 	Id: long; // index 0x0
 	EngageType: EngageType; // index 0x1
@@ -8272,6 +8608,14 @@ table CharacterDialogSubtitleExcel {
 	LocalizeEN: string; // index 0xA
 }
 
+table CharacterEngraveExcel {
+	Id: long; // index 0x0
+	UnlockAllNode: bool; // index 0x1
+	NodeTreeEgo: long; // index 0x2
+	NodeTreeConsciousness: long; // index 0x3
+	NodeTreeUnconscious: long; // index 0x4
+}
+
 table CharacterExcel {
 	Id: long; // index 0x0
 	DevName: string; // index 0x1
@@ -8375,6 +8719,22 @@ table CharacterIllustCoordinateExcel {
 	MaxScale: float; // index 0x5
 }
 
+table CharacterLeveladjustmentExcel {
+	ContentType: ContentType; // index 0x0
+	Difficulty: Difficulty; // index 0x1
+	Level: int; // index 0x2
+	ExSkillLevel: int; // index 0x3
+	PublicSkillLevel: int; // index 0x4
+	PassiveSkillLevel: int; // index 0x5
+	ExtraPassiveSkillLevel: int; // index 0x6
+	EquipSlotTier01: int; // index 0x7
+	EquipSlotLevel01: int; // index 0x8
+	EquipSlotTier02: int; // index 0x9
+	EquipSlotLevel02: int; // index 0xA
+	EquipSlotTier03: int; // index 0xB
+	EquipSlotLevel03: int; // index 0xC
+}
+
 table CharacterLevelExcel {
 	Level: int; // index 0x0
 	Exp: long; // index 0x1
@@ -8410,6 +8770,35 @@ table CharacterPotentialStatExcel {
 	PotentialLevel: int; // index 0x1
 	RecipeId: long; // index 0x2
 	StatBonusRate: long; // index 0x3
+}
+
+table CharacterSettingExcel {
+	CharacterSettingId: long; // index 0x0
+	Level: int; // index 0x1
+	FavorRank: int; // index 0x2
+	StarGrade: int; // index 0x3
+	ExSkillLevel: int; // index 0x4
+	PublicSkillLevel: int; // index 0x5
+	PassiveSkillLevel: int; // index 0x6
+	ExtraPassiveSkillLevel: int; // index 0x7
+	EquipSlotTier01: int; // index 0x8
+	EquipSlotLevel01: int; // index 0x9
+	EquipSlotTier02: int; // index 0xA
+	EquipSlotLevel02: int; // index 0xB
+	EquipSlotTier03: int; // index 0xC
+	EquipSlotLevel03: int; // index 0xD
+	EquipCharacterWeapon: bool; // index 0xE
+	EquipCharacterWeaponTier: int; // index 0xF
+	EquipCharacterWeaponLevel: int; // index 0x10
+	EquipCharacterGear: bool; // index 0x11
+	EquipCharacterGearTier: int; // index 0x12
+	EquipCharacterGearLevel: int; // index 0x13
+	PotentialType01: PotentialStatBonusRateType; // index 0x14
+	PotentialLevel01: int; // index 0x15
+	PotentialType02: PotentialStatBonusRateType; // index 0x16
+	PotentialLevel02: int; // index 0x17
+	PotentialType03: PotentialStatBonusRateType; // index 0x18
+	PotentialLevel03: int; // index 0x19
 }
 
 table CharacterSkillListExcel {
@@ -8506,25 +8895,33 @@ table CharacterStatExcel {
 	ReduceBasicsDamagedRate: long; // index 0x43
 	EnhanceWeakDamageRate: long; // index 0x44
 	ReduceWeakDamagedRate: long; // index 0x45
-	WeakDamagedRatio: long; // index 0x46
-	EffectiveDamagedRatio: long; // index 0x47
-	NormalDamagedRatio: long; // index 0x48
-	ResistDamagedRatio: long; // index 0x49
-	HealRate: long; // index 0x4A
-	HealLightArmorRate: long; // index 0x4B
-	HealHeavyArmorRate: long; // index 0x4C
-	HealUnarmedRate: long; // index 0x4D
-	HealElasticArmorRate: long; // index 0x4E
-	HealNormalArmorRate: long; // index 0x4F
-	HealedExplosionRate: long; // index 0x50
-	HealedPierceRate: long; // index 0x51
-	HealedMysticRate: long; // index 0x52
-	HealedSonicRate: long; // index 0x53
-	HealedNormalRate: long; // index 0x54
-	StreetBattleAdaptation: TerrainAdaptationStat; // index 0x55
-	OutdoorBattleAdaptation: TerrainAdaptationStat; // index 0x56
-	IndoorBattleAdaptation: TerrainAdaptationStat; // index 0x57
-	RegenCost: long; // index 0x58
+	EnhanceResistDamageRate: long; // index 0x46
+	ReduceResistDamagedRate: long; // index 0x47
+	WeakDamagedRatio: long; // index 0x48
+	EffectiveDamagedRatio: long; // index 0x49
+	NormalDamagedRatio: long; // index 0x4A
+	ResistDamagedRatio: long; // index 0x4B
+	AddDamageRatioSynergyBulletType: long; // index 0x4C
+	AddSummonedObstacleDamagedRatio: long; // index 0x4D
+	DamagedRatioObstacle: long; // index 0x4E
+	HealRate: long; // index 0x4F
+	HealLightArmorRate: long; // index 0x50
+	HealHeavyArmorRate: long; // index 0x51
+	HealUnarmedRate: long; // index 0x52
+	HealElasticArmorRate: long; // index 0x53
+	HealNormalArmorRate: long; // index 0x54
+	HealedExplosionRate: long; // index 0x55
+	HealedPierceRate: long; // index 0x56
+	HealedMysticRate: long; // index 0x57
+	HealedSonicRate: long; // index 0x58
+	HealedNormalRate: long; // index 0x59
+	AddStreetTerrainFactor: long; // index 0x5A
+	AddOutdoorTerrainFactor: long; // index 0x5B
+	AddIndoorTerrainFactor: long; // index 0x5C
+	StreetBattleAdaptation: TerrainAdaptationStat; // index 0x5D
+	OutdoorBattleAdaptation: TerrainAdaptationStat; // index 0x5E
+	IndoorBattleAdaptation: TerrainAdaptationStat; // index 0x5F
+	RegenCost: long; // index 0x60
 }
 
 table CharacterStatLimitExcel {
@@ -8565,36 +8962,37 @@ table CharacterTranscendenceExcel {
 
 table CharacterVictoryInteractionExcel {
 	InteractionId: long; // index 0x0
-	CostumeId01: long; // index 0x1
-	PositionIndex01: int; // index 0x2
-	VictoryStartAnimationPath01: string; // index 0x3
-	VictoryEndAnimationPath01: string; // index 0x4
-	VoiceEvent01: VoiceEvent; // index 0x5
-	CostumeId02: long; // index 0x6
-	PositionIndex02: int; // index 0x7
-	VictoryStartAnimationPath02: string; // index 0x8
-	VictoryEndAnimationPath02: string; // index 0x9
-	VoiceEvent02: VoiceEvent; // index 0xA
-	CostumeId03: long; // index 0xB
-	PositionIndex03: int; // index 0xC
-	VictoryStartAnimationPath03: string; // index 0xD
-	VictoryEndAnimationPath03: string; // index 0xE
-	VoiceEvent03: VoiceEvent; // index 0xF
-	CostumeId04: long; // index 0x10
-	PositionIndex04: int; // index 0x11
-	VictoryStartAnimationPath04: string; // index 0x12
-	VictoryEndAnimationPath04: string; // index 0x13
-	VoiceEvent04: VoiceEvent; // index 0x14
-	CostumeId05: long; // index 0x15
-	PositionIndex05: int; // index 0x16
-	VictoryStartAnimationPath05: string; // index 0x17
-	VictoryEndAnimationPath05: string; // index 0x18
-	VoiceEvent05: VoiceEvent; // index 0x19
-	CostumeId06: long; // index 0x1A
-	PositionIndex06: int; // index 0x1B
-	VictoryStartAnimationPath06: string; // index 0x1C
-	VictoryEndAnimationPath06: string; // index 0x1D
-	VoiceEvent06: VoiceEvent; // index 0x1E
+	OverrideIfEchelonExtension: bool; // index 0x1
+	CostumeId01: long; // index 0x2
+	PositionIndex01: int; // index 0x3
+	VictoryStartAnimationPath01: string; // index 0x4
+	VictoryEndAnimationPath01: string; // index 0x5
+	VoiceEvent01: VoiceEvent; // index 0x6
+	CostumeId02: long; // index 0x7
+	PositionIndex02: int; // index 0x8
+	VictoryStartAnimationPath02: string; // index 0x9
+	VictoryEndAnimationPath02: string; // index 0xA
+	VoiceEvent02: VoiceEvent; // index 0xB
+	CostumeId03: long; // index 0xC
+	PositionIndex03: int; // index 0xD
+	VictoryStartAnimationPath03: string; // index 0xE
+	VictoryEndAnimationPath03: string; // index 0xF
+	VoiceEvent03: VoiceEvent; // index 0x10
+	CostumeId04: long; // index 0x11
+	PositionIndex04: int; // index 0x12
+	VictoryStartAnimationPath04: string; // index 0x13
+	VictoryEndAnimationPath04: string; // index 0x14
+	VoiceEvent04: VoiceEvent; // index 0x15
+	CostumeId05: long; // index 0x16
+	PositionIndex05: int; // index 0x17
+	VictoryStartAnimationPath05: string; // index 0x18
+	VictoryEndAnimationPath05: string; // index 0x19
+	VoiceEvent05: VoiceEvent; // index 0x1A
+	CostumeId06: long; // index 0x1B
+	PositionIndex06: int; // index 0x1C
+	VictoryStartAnimationPath06: string; // index 0x1D
+	VictoryEndAnimationPath06: string; // index 0x1E
+	VoiceEvent06: VoiceEvent; // index 0x1F
 }
 
 table CharacterVoiceExcel {
@@ -8990,27 +9388,30 @@ table CostumeExcel {
 	Rarity: Rarity; // index 0x9
 	CharacterSkillListGroupId: long; // index 0xA
 	SpineResourceName: string; // index 0xB
-	SpineResourceNameDiorama: string; // index 0xC
-	SpineResourceNameDioramaForFormConversion: [string]; // index 0xD
-	EntityMaterialType: EntityMaterialType; // index 0xE
-	ModelPrefabName: string; // index 0xF
-	AnimatorName: string; // index 0x10
-	CafeModelPrefabName: string; // index 0x11
-	EchelonModelPrefabName: string; // index 0x12
-	StrategyModelPrefabName: string; // index 0x13
-	TextureDir: string; // index 0x14
-	CollectionTexturePath: string; // index 0x15
-	CollectionBGTexturePath: string; // index 0x16
-	CombatStyleTexturePath: string; // index 0x17
-	UseObjectHPBAR: bool; // index 0x18
-	TextureBoss: string; // index 0x19
-	TextureSkillCard: [string]; // index 0x1A
-	InformationPacel: string; // index 0x1B
-	AnimationSSR: string; // index 0x1C
-	EnterStrategyAnimationName: string; // index 0x1D
-	AnimationValidator: bool; // index 0x1E
-	CharacterVoiceGroupId: long; // index 0x1F
-	ShowObjectHpStatus: bool; // index 0x20
+	CampaignCompleteAnimationName: string; // index 0xC
+	CampaignFailAnimationName: string; // index 0xD
+	SpineResourceNameDiorama: string; // index 0xE
+	SpineResourceNameDioramaForFormConversion: [string]; // index 0xF
+	EntityMaterialType: EntityMaterialType; // index 0x10
+	ModelPrefabName: string; // index 0x11
+	AnimatorName: string; // index 0x12
+	CafeModelPrefabName: string; // index 0x13
+	EchelonModelPrefabName: string; // index 0x14
+	StrategyModelPrefabName: string; // index 0x15
+	TextureDir: string; // index 0x16
+	CollectionTexturePath: string; // index 0x17
+	CollectionBGTexturePath: string; // index 0x18
+	CombatStyleTexturePath: string; // index 0x19
+	UseObjectHPBAR: bool; // index 0x1A
+	TextureBoss: string; // index 0x1B
+	TextureSkillCard: [string]; // index 0x1C
+	TextureGachaCard: string; // index 0x1D
+	InformationPacel: string; // index 0x1E
+	AnimationSSR: string; // index 0x1F
+	EnterStrategyAnimationName: string; // index 0x20
+	AnimationValidator: bool; // index 0x21
+	CharacterVoiceGroupId: long; // index 0x22
+	ShowObjectHpStatus: bool; // index 0x23
 }
 
 table CurrencyExcel {
@@ -9200,6 +9601,20 @@ table EmblemExcel {
 	CheckPassCount: long; // index 0x18
 }
 
+table EngraveTreeExcel {
+	Id: long; // index 0x0
+	NodeIndex: int; // index 0x1
+	IsUnlock: bool; // index 0x2
+	PreNodeIndex: [int]; // index 0x3
+	GradeType: NodeGrade; // index 0x4
+	LocalizeEtcId: string; // index 0x5
+	Recipe: long; // index 0x6
+	MaxLevel: long; // index 0x7
+	LearnSkillSlot: string; // index 0x8
+	StatType: [EquipmentOptionType]; // index 0x9
+	StatValue: [long]; // index 0xA
+}
+
 table EquipmentChangePieceExcel {
 	EquipmentId: long; // index 0x0
 	ChangeEquipmentId: long; // index 0x1
@@ -9250,6 +9665,11 @@ table EquipmentStatExcel {
 	DefaultMaxLevel: int; // index 0xB
 	TranscendenceMax: int; // index 0xC
 	DamageFactorGroupId: string; // index 0xD
+}
+
+table EquipmentStatsDetailExcel {
+	DetailShowStats: EquipmentOptionType; // index 0x0
+	IsStatsPercent: bool; // index 0x1
 }
 
 table EventContentArchiveBannerOffsetExcel {
@@ -9379,8 +9799,12 @@ table EventContentClueExcel {
 table EventContentClueSearchExcel {
 	EventContentId: long; // index 0x0
 	TitleLocalize: uint; // index 0x1
-	UsePrefabName: string; // index 0x2
-	ClueBGImagePath: string; // index 0x3
+	SearchCostGoodsId: long; // index 0x2
+	DeductionPointItemId: long; // index 0x3
+	InspirationConvertCount: long; // index 0x4
+	MaxSearchCount: long; // index 0x5
+	UsePrefabName: string; // index 0x6
+	ClueBGImagePath: string; // index 0x7
 }
 
 table EventContentClueSearchRewardExcel {
@@ -9569,13 +9993,14 @@ table EventContentLocationExcel {
 	Id: long; // index 0x1
 	LocalizeEtcId: uint; // index 0x2
 	PrefabPath: string; // index 0x3
-	LocationResetScheduleCount: int; // index 0x4
-	ScheduleEventPointCostParcelType: ParcelType; // index 0x5
-	ScheduleEventPointCostParcelId: long; // index 0x6
-	ScheduleEventPointCostParcelAmount: long; // index 0x7
-	RewardParcelType: ParcelType; // index 0x8
-	RewardParcelId: long; // index 0x9
-	InformationGroupId: long; // index 0xA
+	BGPath: string; // index 0x4
+	LocationResetScheduleCount: int; // index 0x5
+	ScheduleEventPointCostParcelType: ParcelType; // index 0x6
+	ScheduleEventPointCostParcelId: long; // index 0x7
+	ScheduleEventPointCostParcelAmount: long; // index 0x8
+	RewardParcelType: ParcelType; // index 0x9
+	RewardParcelId: long; // index 0xA
+	InformationGroupId: long; // index 0xB
 }
 
 table EventContentLocationRewardExcel {
@@ -9715,38 +10140,41 @@ table EventContentSeasonExcel {
 	Name: string; // index 0x3
 	EventContentType: EventContentType; // index 0x4
 	OpenConditionContent: OpenConditionContent; // index 0x5
-	EventDisplay: bool; // index 0x6
-	IconOrder: int; // index 0x7
-	SubEventType: SubEventType; // index 0x8
-	SubEvent: bool; // index 0x9
-	EventItemId: long; // index 0xA
-	MainEventId: long; // index 0xB
-	EventChangeOpenCondition: long; // index 0xC
-	BeforehandExposedTime: string; // index 0xD
-	EventContentOpenTime: string; // index 0xE
-	EventContentCloseNoteTime: string; // index 0xF
-	EventContentCloseTime: string; // index 0x10
-	ExtensionTime: string; // index 0x11
-	MainIconParcelPath: string; // index 0x12
-	SubIconParcelPath: string; // index 0x13
-	BeforehandBgImagePath: string; // index 0x14
-	MinigamePrologScenarioGroupId: long; // index 0x15
-	BeforehandScenarioGroupId: [long]; // index 0x16
-	MainBannerImagePath: string; // index 0x17
-	MainBgImagePath: string; // index 0x18
-	ShiftTriggerStageId: long; // index 0x19
-	ShiftMainBgImagePath: string; // index 0x1A
-	MinigameLobbyPrefabName: string; // index 0x1B
-	MinigameVictoryPrefabName: string; // index 0x1C
-	MinigameMissionBgPrefabName: string; // index 0x1D
-	MinigameMissionBgImagePath: string; // index 0x1E
-	CardBgImagePath: string; // index 0x1F
-	EventAssist: bool; // index 0x20
-	EventContentReleaseType: EventContentReleaseType; // index 0x21
-	EventContentStageRewardIdPermanent: long; // index 0x22
-	RewardTagPermanent: RewardTag; // index 0x23
-	MiniEventShortCutScenarioModeId: long; // index 0x24
-	ScenarioContentCollectionGroupId: long; // index 0x25
+	EventCampaignStageId: [long]; // index 0x6
+	ScenarioModeId: [long]; // index 0x7
+	ScenarioGroupId: [long]; // index 0x8
+	EventDisplay: bool; // index 0x9
+	IconOrder: int; // index 0xA
+	SubEventType: SubEventType; // index 0xB
+	SubEvent: bool; // index 0xC
+	EventItemId: long; // index 0xD
+	MainEventId: long; // index 0xE
+	EventChangeOpenCondition: long; // index 0xF
+	BeforehandExposedTime: string; // index 0x10
+	EventContentOpenTime: string; // index 0x11
+	EventContentCloseNoteTime: string; // index 0x12
+	EventContentCloseTime: string; // index 0x13
+	ExtensionTime: string; // index 0x14
+	MainIconParcelPath: string; // index 0x15
+	SubIconParcelPath: string; // index 0x16
+	BeforehandBgImagePath: string; // index 0x17
+	MinigamePrologScenarioGroupId: long; // index 0x18
+	BeforehandScenarioGroupId: [long]; // index 0x19
+	MainBannerImagePath: string; // index 0x1A
+	MainBgImagePath: string; // index 0x1B
+	ShiftTriggerStageId: long; // index 0x1C
+	ShiftMainBgImagePath: string; // index 0x1D
+	MinigameLobbyPrefabName: string; // index 0x1E
+	MinigameVictoryPrefabName: string; // index 0x1F
+	MinigameMissionBgPrefabName: string; // index 0x20
+	MinigameMissionBgImagePath: string; // index 0x21
+	CardBgImagePath: string; // index 0x22
+	EventAssist: bool; // index 0x23
+	EventContentReleaseType: EventContentReleaseType; // index 0x24
+	EventContentStageRewardIdPermanent: long; // index 0x25
+	RewardTagPermanent: RewardTag; // index 0x26
+	MiniEventShortCutScenarioModeId: long; // index 0x27
+	ScenarioContentCollectionGroupId: long; // index 0x28
 }
 
 table EventContentShopExcel {
@@ -9974,6 +10402,56 @@ table FarmingDungeonLocationManageExcel {
 	LocalizeCodeInfo: uint; // index 0x9
 }
 
+table FavorCollectionScoreBonusExcel {
+	Id: long; // index 0x0
+	ScorePerOwnedStudent: long; // index 0x1
+	ScorePerFavorRank: long; // index 0x2
+	ScoreForRank20: long; // index 0x3
+	ScoreForRank50: long; // index 0x4
+	ScoreForRank75: long; // index 0x5
+	ScoreForRank100: long; // index 0x6
+	RequiredScore01: long; // index 0x7
+	AppliedSkillGroupId01: string; // index 0x8
+	RequiredScore02: long; // index 0x9
+	AppliedSkillGroupId02: string; // index 0xA
+	RequiredScore03: long; // index 0xB
+	AppliedSkillGroupId03: string; // index 0xC
+	RequiredScore04: long; // index 0xD
+	AppliedSkillGroupId04: string; // index 0xE
+	RequiredScore05: long; // index 0xF
+	AppliedSkillGroupId05: string; // index 0x10
+	RequiredScore06: long; // index 0x11
+	AppliedSkillGroupId06: string; // index 0x12
+	RequiredScore07: long; // index 0x13
+	AppliedSkillGroupId07: string; // index 0x14
+	RequiredScore08: long; // index 0x15
+	AppliedSkillGroupId08: string; // index 0x16
+	RequiredScore09: long; // index 0x17
+	AppliedSkillGroupId09: string; // index 0x18
+	RequiredScore10: long; // index 0x19
+	AppliedSkillGroupId10: string; // index 0x1A
+	RequiredScore11: long; // index 0x1B
+	AppliedSkillGroupId11: string; // index 0x1C
+	RequiredScore12: long; // index 0x1D
+	AppliedSkillGroupId12: string; // index 0x1E
+	RequiredScore13: long; // index 0x1F
+	AppliedSkillGroupId13: string; // index 0x20
+	RequiredScore14: long; // index 0x21
+	AppliedSkillGroupId14: string; // index 0x22
+	RequiredScore15: long; // index 0x23
+	AppliedSkillGroupId15: string; // index 0x24
+	RequiredScore16: long; // index 0x25
+	AppliedSkillGroupId16: string; // index 0x26
+	RequiredScore17: long; // index 0x27
+	AppliedSkillGroupId17: string; // index 0x28
+	RequiredScore18: long; // index 0x29
+	AppliedSkillGroupId18: string; // index 0x2A
+	RequiredScore19: long; // index 0x2B
+	AppliedSkillGroupId19: string; // index 0x2C
+	RequiredScore20: long; // index 0x2D
+	AppliedSkillGroupId20: string; // index 0x2E
+}
+
 table FavorLevelExcel {
 	Level: long; // index 0x0
 	ExpType: [long]; // index 0x1
@@ -10080,6 +10558,7 @@ table FloaterCommonExcel {
 	FloaterOffsetPosY: int; // index 0x3
 	FloaterRandomPosRangeX: int; // index 0x4
 	FloaterRandomPosRangeY: int; // index 0x5
+	LimitedFloaterRandomPosRangeY: int; // index 0x6
 }
 
 table FormationLocationExcel {
@@ -10680,6 +11159,7 @@ table ItemExcel {
 	GachaTicket: GachaTicketType; // index 0x21
 	AlertPopupId: long; // index 0x22
 	ShiftingCraftRecipe: long; // index 0x23
+	ShowContents: bool; // index 0x24
 }
 
 table KeyControllerImageExcel {
@@ -10756,6 +11236,13 @@ table LevelExpMasterCoinExcel {
 	MinLevel: int; // index 0x1
 	MaxLevel: int; // index 0x2
 	Ratio: int; // index 0x3
+	ProductMonthlyId1: [long]; // index 0x4
+	PlusMasterCoinRatio1: long; // index 0x5
+	PlusMasterCoinIconName1: string; // index 0x6
+	ProductMonthlyId2: [long]; // index 0x7
+	PlusMasterCoinRatio2: long; // index 0x8
+	PlusMasterCoinIconName2: string; // index 0x9
+	PlusMasterCoinIconName3: string; // index 0xA
 }
 
 table LoadingImageExcel {
@@ -10946,7 +11433,49 @@ table LocalizeGachaShopExcel {
 	GachaDescriptionEn: string; // index 0x14
 }
 
+table LocalizeSkillEffectExcel {
+	Key: uint; // index 0x0
+	IconSpriteName: string; // index 0x1
+	SkillEffectNameKR: string; // index 0x2
+	SkillEffectNameJP: string; // index 0x3
+	SkillEffectNameTH: string; // index 0x4
+	SkillEffectNameTW: string; // index 0x5
+	SkillEffectNameEN: string; // index 0x6
+	SkillEffectDescriptionKR: string; // index 0x7
+	SkillEffectDescriptionJP: string; // index 0x8
+	SkillEffectDescriptionTH: string; // index 0x9
+	SkillEffectDescriptionTW: string; // index 0xA
+	SkillEffectDescriptionEN: string; // index 0xB
+	SuffixTextKR: string; // index 0xC
+	SuffixTextJP: string; // index 0xD
+	SuffixTextTH: string; // index 0xE
+	SuffixTextTW: string; // index 0xF
+	SuffixTextEN: string; // index 0x10
+	SuffixLabel: string; // index 0x11
+	SharedCharacterParcels: [long]; // index 0x12
+	TextFontSizeOverride: float; // index 0x13
+}
+
 table LocalizeSkillExcel {
+	Key: uint; // index 0x0
+	NameKr: string; // index 0x1
+	DescriptionKr: string; // index 0x2
+	SkillInvokeLocalizeKr: string; // index 0x3
+	NameJp: string; // index 0x4
+	DescriptionJp: string; // index 0x5
+	SkillInvokeLocalizeJp: string; // index 0x6
+	NameTh: string; // index 0x7
+	DescriptionTh: string; // index 0x8
+	SkillInvokeLocalizeTh: string; // index 0x9
+	NameTw: string; // index 0xA
+	DescriptionTw: string; // index 0xB
+	SkillInvokeLocalizeTw: string; // index 0xC
+	NameEn: string; // index 0xD
+	DescriptionEn: string; // index 0xE
+	SkillInvokeLocalizeEn: string; // index 0xF
+}
+
+table LocalizeSkillNewExcel {
 	Key: uint; // index 0x0
 	NameKr: string; // index 0x1
 	DescriptionKr: string; // index 0x2
@@ -11385,6 +11914,152 @@ table MinigameDreamVoiceExcel {
 	UniqueId: long; // index 0x1
 	VoiceCondition: DreamMakerVoiceCondition; // index 0x2
 	VoiceClip: uint; // index 0x3
+}
+
+table MinigameJankenCharacterAiExcel {
+	Id: long; // index 0x0
+	GroupId: long; // index 0x1
+	Rock: long; // index 0x2
+	Scissor: long; // index 0x3
+	Paper: long; // index 0x4
+	GroupChance: long; // index 0x5
+}
+
+table MinigameJankenCharacterExcel {
+	Id: long; // index 0x0
+	IsPlayable: bool; // index 0x1
+	DisplayOrder: long; // index 0x2
+	IconResourceName: string; // index 0x3
+	IconDecoResourceName: string; // index 0x4
+	NameTagResourceName: string; // index 0x5
+	BattlePortraitResource: string; // index 0x6
+	SkillIconResourceName: string; // index 0x7
+	SkillCardResourceName: string; // index 0x8
+	LocalizeId: uint; // index 0x9
+	CharacterNameLocalizeId: uint; // index 0xA
+	AttackPower: long; // index 0xB
+	HitPoint: long; // index 0xC
+	BlockPower: long; // index 0xD
+	JankenSkill: long; // index 0xE
+	IsBoss: bool; // index 0xF
+	IsBossUnit: bool; // index 0x10
+	ATGGauge: long; // index 0x11
+	ATGDmgBlock: float; // index 0x12
+	ATGDmgHit: float; // index 0x13
+	ATGLogicEffect: long; // index 0x14
+	ModelPrefabName: string; // index 0x15
+	AiProfile: long; // index 0x16
+}
+
+table MinigameJankenCharacterSkillExcel {
+	Id: long; // index 0x0
+	LocalizeId: uint; // index 0x1
+	DataLoadPath: string; // index 0x2
+	JankenLogicEffect: long; // index 0x3
+	SkillCost: long; // index 0x4
+	OncePerMatch: bool; // index 0x5
+}
+
+table MinigameJankenEquipmentExcel {
+	Id: long; // index 0x0
+	EventContentId: long; // index 0x1
+	EquipmentGroup: long; // index 0x2
+	Tier: int; // index 0x3
+	LocalizeId: uint; // index 0x4
+	UnlockConditionStage: long; // index 0x5
+	AttackPower: long; // index 0x6
+	HitPoint: long; // index 0x7
+	ModelPrefabName: string; // index 0x8
+	IconResourceName: string; // index 0x9
+}
+
+table MinigameJankenFixedEchelonSetExcel {
+	FixedEchelonID: long; // index 0x0
+	EchelonSceneSkip: bool; // index 0x1
+	CharacterID: long; // index 0x2
+	EquipMentID: long; // index 0x3
+}
+
+table MinigameJankenInfoExcel {
+	EventContentId: long; // index 0x0
+	CostParcelType: ParcelType; // index 0x1
+	CostParcelId: long; // index 0x2
+	MultipleMax: long; // index 0x3
+	CostParcelEquipUpgradeType: ParcelType; // index 0x4
+	CostParcelEquipUpgradeId: long; // index 0x5
+	ChallengeMultipleUnlockScore: long; // index 0x6
+	NeedItemAmountT2: long; // index 0x7
+	NeedItemAmountT3: long; // index 0x8
+	NeedItemAmountT4: long; // index 0x9
+	NeedItemAmountT5: long; // index 0xA
+	EquipmentMaxTier: int; // index 0xB
+	BGMId: long; // index 0xC
+	ScoreMaxStack: long; // index 0xD
+}
+
+table MinigameJankenLogicEffectExcel {
+	Id: long; // index 0x0
+	Target: uint; // index 0x1
+	Path: string; // index 0x2
+}
+
+table MinigameJankenRewardScoreExcel {
+	Id: long; // index 0x0
+	EventContentId: long; // index 0x1
+	StackedScore: [long]; // index 0x2
+	ScoreRewardId: [long]; // index 0x3
+}
+
+table MinigameJankenRewardScoreItemExcel {
+	Id: long; // index 0x0
+	EventContentId: long; // index 0x1
+	ParcelType: [ParcelType]; // index 0x2
+	ParcelUniqueId: [long]; // index 0x3
+	Amount: [long]; // index 0x4
+}
+
+table MinigameJankenStageExcel {
+	Id: long; // index 0x0
+	Name: string; // index 0x1
+	EventContentId: long; // index 0x2
+	JankenStageType: JankenStageType; // index 0x3
+	StageTypeLocalize: uint; // index 0x4
+	StageNumber: int; // index 0x5
+	StageDisplay: int; // index 0x6
+	PrevStageId: long; // index 0x7
+	EnemyId: long; // index 0x8
+	StageDiscription: uint; // index 0x9
+	SKillCostEventChance: long; // index 0xA
+	StageEnterCostType: ParcelType; // index 0xB
+	StageEnterCostId: long; // index 0xC
+	StageEnterCostAmount: long; // index 0xD
+	EventContentStageRewardId: long; // index 0xE
+	EnterScenarioGroupId: long; // index 0xF
+	ClearScenarioGroupId: long; // index 0x10
+	StarGoal: [StarGoalType]; // index 0x11
+	StarGoalAmount: [int]; // index 0x12
+	EnemyInfoImage: string; // index 0x13
+	EnemyInfoDifficulty: uint; // index 0x14
+	StageIconName: string; // index 0x15
+	FixedEchelon: long; // index 0x16
+	Bgm: long; // index 0x17
+	BgmClimax: long; // index 0x18
+}
+
+table MinigameJankenVoiceExcel {
+	Id: long; // index 0x0
+	CharacterId: long; // index 0x1
+	CostumeUniqueId: long; // index 0x2
+	EventContentId: long; // index 0x3
+	VoiceCondition: JankenVoiceCondition; // index 0x4
+	AnimationName: string; // index 0x5
+	Duration: long; // index 0x6
+	LocalizeKR: string; // index 0x7
+	LocalizeJP: string; // index 0x8
+	LocalizeTH: string; // index 0x9
+	LocalizeTW: string; // index 0xA
+	LocalizeEN: string; // index 0xB
+	VoiceId: uint; // index 0xC
 }
 
 table MiniGameMissionExcel {
@@ -11890,10 +12565,13 @@ table ObstacleStatExcel {
 	ReduceExDamagedRate: long; // index 0xF
 	ReduceBasicsDamagedRate: long; // index 0x10
 	ReduceWeakDamagedRate: long; // index 0x11
-	WeakDamagedRatio: long; // index 0x12
-	EffectiveDamagedRatio: long; // index 0x13
-	NormalDamagedRatio: long; // index 0x14
-	ResistDamagedRatio: long; // index 0x15
+	ReduceResistDamagedRate: long; // index 0x12
+	AddSummonedObstacleDamagedRatio: long; // index 0x13
+	DamagedRatioObstacle: long; // index 0x14
+	WeakDamagedRatio: long; // index 0x15
+	EffectiveDamagedRatio: long; // index 0x16
+	NormalDamagedRatio: long; // index 0x17
+	ResistDamagedRatio: long; // index 0x18
 }
 
 table OpenConditionExcel {
@@ -11977,6 +12655,7 @@ table PickupFirstGetBonus2Excel {
 	RewardParcelType: ParcelType; // index 0x4
 	RewardParcelId: long; // index 0x5
 	RewardParcelAmount: long; // index 0x6
+	ShopCashIds: [long]; // index 0x7
 }
 
 table PickupFirstGetBonusExcel {
@@ -11986,6 +12665,7 @@ table PickupFirstGetBonusExcel {
 	RewardParcelType: ParcelType; // index 0x3
 	RewardParcelId: long; // index 0x4
 	RewardParcelAmount: long; // index 0x5
+	ShopCashIds: [long]; // index 0x6
 }
 
 table PossessionCheckExcel {
@@ -12032,6 +12712,9 @@ table PresetCharacterGroupExcel {
 	PotentialLevel02: int; // index 0x1E
 	PotentialType03: PotentialStatBonusRateType; // index 0x1F
 	PotentialLevel03: int; // index 0x20
+	EngraveLevelEgo: int; // index 0x21
+	EngraveLevelConscious: int; // index 0x22
+	EngraveLevelUnconscious: int; // index 0x23
 }
 
 table PresetCharacterGroupSettingExcel {
@@ -12160,15 +12843,24 @@ table ProductSelectionGroupExcel {
 	ConditionParcelId: long; // index 0x7
 }
 
+table ProductStreakRecordExcel {
+	Id: long; // index 0x0
+	ProductId: string; // index 0x1
+	TeenProductId: string; // index 0x2
+	StoreType: StoreType; // index 0x3
+	Price: long; // index 0x4
+	PurchaseCountLimit: long; // index 0x5
+	StreakRecordId: long; // index 0x6
+}
+
 table RaidContentPlayGuideExcel {
 	Id: long; // index 0x0
 	RaidBossGroupType: RaidBossGroupType; // index 0x1
 	IsPCBuild: bool; // index 0x2
-	IdExport: bool; // index 0x3
-	DisplayOrder: int; // index 0x4
-	GuideTitle: uint; // index 0x5
-	GuideImagePath: string; // index 0x6
-	GuideText: uint; // index 0x7
+	DisplayOrder: int; // index 0x3
+	GuideTitle: uint; // index 0x4
+	GuideImagePath: string; // index 0x5
+	GuideText: uint; // index 0x6
 }
 
 table RaidRankingRewardExcel {
@@ -12386,13 +13078,25 @@ table ScenarioContentCollectionExcel {
 	EmblemResource: string; // index 0x8
 	ThumbResource: string; // index 0x9
 	FullResource: string; // index 0xA
-	LocalizeEtcId: uint; // index 0xB
-	SubNameLocalizeCodeId: string; // index 0xC
+	FullResourcePosX: float; // index 0xB
+	FullResourcePosY: float; // index 0xC
+	FullResourceScale: float; // index 0xD
+	LocalizeEtcId: uint; // index 0xE
+	SubNameLocalizeCodeId: string; // index 0xF
 }
 
 table ScenarioEffectExcel {
 	EffectName: string; // index 0x0
 	Name: uint; // index 0x1
+}
+
+table ScenarioModeDigestExcel {
+	Id: long; // index 0x0
+	Series: long; // index 0x1
+	Order: long; // index 0x2
+	ImagePath: string; // index 0x3
+	VideoId: long; // index 0x4
+	LocalizeEtcId: uint; // index 0x5
 }
 
 table ScenarioModeExcel {
@@ -12548,6 +13252,27 @@ table SchoolDungeonStageExcel {
 	EchelonExtensionType: EchelonExtensionType; // index 0x10
 }
 
+table SeasonRecordInfoExcel {
+	Id: long; // index 0x0
+	TargetGroup: TargetGroup; // index 0x1
+	AccountLevelLimit: long; // index 0x2
+	Title: string; // index 0x3
+	StartDate: string; // index 0x4
+	EndDate: string; // index 0x5
+	BasicRewardId: long; // index 0x6
+	AccumulatedRewardId: long; // index 0x7
+	SupplementCost: long; // index 0x8
+	TitleImagePath: string; // index 0x9
+}
+
+table SeasonRecordRewardExcel {
+	GroupId: long; // index 0x0
+	Day: int; // index 0x1
+	RewardParcelType: [ParcelType]; // index 0x2
+	RewardParcelId: [long]; // index 0x3
+	RewardAmount: [long]; // index 0x4
+}
+
 table ServiceActionExcel {
 	ServiceActionType: ServiceActionType; // index 0x0
 	IsLegacy: bool; // index 0x1
@@ -12581,29 +13306,89 @@ table ShopCashExcel {
 	InMailPurchaseLock: bool; // index 0x5
 	UseMailParcel: bool; // index 0x6
 	IconPath: string; // index 0x7
-	DisplayOrder: long; // index 0x8
-	RenewalDisplayOrder: long; // index 0x9
-	CategoryType: ProductCategory; // index 0xA
-	DisplayTag: ProductDisplayTag; // index 0xB
-	ProductSaleType: ProductSaleType; // index 0xC
-	SalePeriodFrom: string; // index 0xD
-	SalePeriodTo: string; // index 0xE
-	ProductSaleDay: long; // index 0xF
-	PeriodTag: bool; // index 0x10
-	AccountLevelLimit: long; // index 0x11
-	AccountLevelHide: bool; // index 0x12
-	ClearMissionLimit: long; // index 0x13
-	ClearMissionHide: bool; // index 0x14
-	PurchaseReportEventName: string; // index 0x15
-	PackageClientType: PurchaseSourceType; // index 0x16
-	IsStartDash: bool; // index 0x17
-	ViewFlag: bool; // index 0x18
+	SubIconPath: string; // index 0x8
+	DisplayOrder: long; // index 0x9
+	RenewalDisplayOrder: long; // index 0xA
+	ShopCashStepupId: long; // index 0xB
+	CategoryType: ProductCategory; // index 0xC
+	DisplayTag: ProductDisplayTag; // index 0xD
+	ProductSaleType: ProductSaleType; // index 0xE
+	SalePeriodFrom: string; // index 0xF
+	SalePeriodTo: string; // index 0x10
+	ProductSaleDay: long; // index 0x11
+	ProductSaleMilliSeconds: long; // index 0x12
+	PeriodTag: bool; // index 0x13
+	AccountLevelLimit: long; // index 0x14
+	AccountLevelHide: bool; // index 0x15
+	ClearMissionLimit: long; // index 0x16
+	ClearMissionHide: bool; // index 0x17
+	PurchaseReportEventName: string; // index 0x18
+	PackageClientType: PurchaseSourceType; // index 0x19
+	IsStartDash: bool; // index 0x1A
+	ViewFlag: bool; // index 0x1B
+	RecommendIconPath: string; // index 0x1C
+	RecommendPrefabPath: string; // index 0x1D
+}
+
+table ShopCashPromotionPopupExcel {
+	Id: long; // index 0x0
+	DevName: string; // index 0x1
+	CharacterId: long; // index 0x2
+	IllustOffsetX: float; // index 0x3
+	IllustOffsetY: float; // index 0x4
+	IllustScale: float; // index 0x5
+	TitleImagePath: string; // index 0x6
+	LocalizeEtcId: uint; // index 0x7
+	ShopCashIds: [long]; // index 0x8
+}
+
+table ShopCashRecommendExcel {
+	Id: long; // index 0x0
+	RecommendPageType: RecommendPageType; // index 0x1
+	ShopCashId: long; // index 0x2
+	DisplayOrder: int; // index 0x3
+	VisiblePeriodFrom: string; // index 0x4
+	VisiblePeriodTo: string; // index 0x5
+	VideoId: [long]; // index 0x6
+	ImagePath: string; // index 0x7
+	InfoLocalizeCodeId: uint; // index 0x8
 }
 
 table ShopCashScenarioResourceInfoExcel {
 	ScenarioResrouceInfoId: long; // index 0x0
 	ShopCashId: long; // index 0x1
 	IconPath: string; // index 0x2
+	RecommendIconPath: string; // index 0x3
+	RecommendPrefabPath: string; // index 0x4
+}
+
+table ShopCashStepupExcel {
+	Id: long; // index 0x0
+	Step: int; // index 0x1
+	IsFreeProduct: bool; // index 0x2
+	ShopCashIds: [long]; // index 0x3
+	TargetGroup: TargetGroup; // index 0x4
+	TitlePath: string; // index 0x5
+	Colors: [string]; // index 0x6
+	LocalizeCodeId: uint; // index 0x7
+	BottomBoxPrefabName: string; // index 0x8
+	CategoryType: ProductCategory; // index 0x9
+	StepupDisplayTag: ProductDisplayTag; // index 0xA
+	ProductSaleType: ProductSaleType; // index 0xB
+	SalePeriodFrom: string; // index 0xC
+	SalePeriodTo: string; // index 0xD
+	ProductSaleDay: long; // index 0xE
+	PeriodTag: bool; // index 0xF
+}
+
+table ShopCashTabGroupExcel {
+	Id: long; // index 0x0
+	ProductGroupType: ProductGroupType; // index 0x1
+	DisplayOrder: int; // index 0x2
+	DisplayTag: ProductDisplayTag; // index 0x3
+	ProductCategoryType: [ProductCategory]; // index 0x4
+	CategoryOrder: [int]; // index 0x5
+	CategoryLocalizeCodeId: [uint]; // index 0x6
 }
 
 table ShopExcel {
@@ -12699,34 +13484,58 @@ table ShopRecruitExcel {
 	IsLegacy: bool; // index 0x2
 	OneGachaGoodsId: long; // index 0x3
 	TenGachaGoodsId: long; // index 0x4
-	GoodsDevName: string; // index 0x5
-	DisplayTag: GachaDisplayTag; // index 0x6
-	DisplayOrder: long; // index 0x7
-	GachaBannerPath: string; // index 0x8
-	VideoId: [long]; // index 0x9
-	LinkedRobbyBannerId: long; // index 0xA
-	InfoCharacterId: [long]; // index 0xB
-	SalePeriodVisible: bool; // index 0xC
-	SalePeriodFrom: string; // index 0xD
-	SalePeriodTo: string; // index 0xE
-	RecruitCoinId: long; // index 0xF
-	RecruitSellectionShopId: long; // index 0x10
-	PurchaseCooltimeMin: long; // index 0x11
-	PurchaseCountLimit: long; // index 0x12
-	PurchaseCountResetType: PurchaseCountResetType; // index 0x13
-	SalePeriodDayParameter: long; // index 0x14
-	IsOverrideSalePeriodTo: bool; // index 0x15
-	IsNewbie: bool; // index 0x16
-	IsSelectRecruit: bool; // index 0x17
-	DirectPayInvisibleTokenId: long; // index 0x18
-	DirectPayProductId: string; // index 0x19
-	DirectPayAndroidShopCashId: long; // index 0x1A
-	DirectPayAppleShopCashId: long; // index 0x1B
-	SelectAbleGachaGroupId: long; // index 0x1C
-	MaxSelectCharacterNum: long; // index 0x1D
-	DirectPayOneStoreShopCashId: long; // index 0x1E
-	ProbabilityUrlDev: string; // index 0x1F
-	ProbabilityUrlLive: string; // index 0x20
+	WishListOneGachaGoodsId: long; // index 0x5
+	WishListTenGachaGoodsId: long; // index 0x6
+	GoodsDevName: string; // index 0x7
+	DisplayTag: GachaDisplayTag; // index 0x8
+	DisplayOrder: long; // index 0x9
+	GachaBannerPath: string; // index 0xA
+	VideoId: [long]; // index 0xB
+	LinkedRobbyBannerId: long; // index 0xC
+	InfoCharacterId: [long]; // index 0xD
+	SalePeriodVisible: bool; // index 0xE
+	SalePeriodFrom: string; // index 0xF
+	SalePeriodTo: string; // index 0x10
+	RecruitCoinId: long; // index 0x11
+	RecruitSellectionShopId: long; // index 0x12
+	RecruitStackItemId: long; // index 0x13
+	RecruitMileageGroupId: long; // index 0x14
+	MileageCountFreeRecruit: bool; // index 0x15
+	PurchaseCooltimeMin: long; // index 0x16
+	PurchaseCountLimit: long; // index 0x17
+	PurchaseCountResetType: PurchaseCountResetType; // index 0x18
+	SalePeriodDayParameter: long; // index 0x19
+	IsOverrideSalePeriodTo: bool; // index 0x1A
+	IsNewbie: bool; // index 0x1B
+	IsSelectRecruit: bool; // index 0x1C
+	DirectPayInvisibleTokenId: long; // index 0x1D
+	DirectPayProductId: string; // index 0x1E
+	DirectPayAndroidShopCashId: long; // index 0x1F
+	DirectPayAppleShopCashId: long; // index 0x20
+	SelectAbleGachaGroupId: long; // index 0x21
+	MaxSelectCharacterNum: long; // index 0x22
+	DirectPayOneStoreShopCashId: long; // index 0x23
+	ProbabilityUrlDev: string; // index 0x24
+	ProbabilityUrlLive: string; // index 0x25
+	RecruitStackId: long; // index 0x26
+	HalfStackDisplayItemId: long; // index 0x27
+	HalfStackGachaGroupId: long; // index 0x28
+	FullStackGachaGroupId: long; // index 0x29
+	WishListConfig: WishListConfig; // index 0x2A
+	WishListHalfStackGachaGroupId: long; // index 0x2B
+	WishListFullStackGachaGroupId: long; // index 0x2C
+	RecruitSeason: long; // index 0x2D
+}
+
+table ShopRecruitMileageExcel {
+	Id: long; // index 0x0
+	MileageGroupId: long; // index 0x1
+	MileageRewardGroupId: long; // index 0x2
+	IsLoop: bool; // index 0x3
+	RequiredRecruitAmount: long; // index 0x4
+	RewardParcelType: [ParcelType]; // index 0x5
+	RewardParcelId: [long]; // index 0x6
+	RewardParcelAmount: [long]; // index 0x7
 }
 
 table ShopRecruitSettingExcel {
@@ -12738,6 +13547,14 @@ table ShopRecruitSettingExcel {
 	TwistPercentage: int; // index 0x5
 	RecruitChangeIcon: string; // index 0x6
 	SeriesForceEnter: ScenarioModeSubTypes; // index 0x7
+}
+
+table ShopRecruitStackExcel {
+	Id: long; // index 0x0
+	RecruitStackItemId: long; // index 0x1
+	HalfStack: long; // index 0x2
+	FullStack: long; // index 0x3
+	StackColor: [string]; // index 0x4
 }
 
 table ShopRefreshExcel {
@@ -12809,6 +13626,7 @@ table SkillExcel {
 	SelectExSkillToolTipId: long; // index 0x1B
 	TextureSkillCardForFormConversion: string; // index 0x1C
 	SkillCardLabelPath: string; // index 0x1D
+	SkillRemainCountOverride: string; // index 0x1E
 }
 
 table SkillSelectExTooltipExcel {
@@ -12928,6 +13746,119 @@ table StrategyObjectBuffDefineExcel {
 	IconPath: string; // index 0x4
 }
 
+table StreakRecordInfoExcel {
+	Id: long; // index 0x0
+	DaySize: long; // index 0x1
+	StartDate: string; // index 0x2
+	EndDate: string; // index 0x3
+	FreeRewardGroupId: long; // index 0x4
+	PurchaseRewardGroupId: long; // index 0x5
+	TitleImagePath: string; // index 0x6
+	DecorationImagePath: string; // index 0x7
+	RestoreCostParcelType: ParcelType; // index 0x8
+	RestoreCostParcelId: long; // index 0x9
+	RestoreCostParcelAmount: long; // index 0xA
+	CostIncreaseDayMax: long; // index 0xB
+}
+
+table StreakRecordRewardExcel {
+	GroupId: long; // index 0x0
+	Step: int; // index 0x1
+	StreakDay: int; // index 0x2
+	RewardParcelType: [ParcelType]; // index 0x3
+	RewardParcelId: [long]; // index 0x4
+	RewardParcelAmount: [long]; // index 0x5
+}
+
+table StudentFrameExcel {
+	Id: long; // index 0x0
+	Category: FrameCategory; // index 0x1
+	DisplayOrder: long; // index 0x2
+	LocalizeEtcId: uint; // index 0x3
+	IconPath: string; // index 0x4
+	FrameImagePath: string; // index 0x5
+	BigFrameImagePath: string; // index 0x6
+	EmblemEffectPath: string; // index 0x7
+	DisplayType: FrameDisplayType; // index 0x8
+	DisplayStartDate: string; // index 0x9
+	DisplayEndDate: string; // index 0xA
+	DislpayLevel: int; // index 0xB
+	CheckPassType: FrameCheckPassType; // index 0xC
+	FrameParameter: long; // index 0xD
+	CheckPassCount: long; // index 0xE
+}
+
+table SystemAssistSettingExcel {
+	BattleType: ContentType; // index 0x0
+	StageId: long; // index 0x1
+	CharacterSettingId: long; // index 0x2
+	CharacterId: [long]; // index 0x3
+}
+
+table TacticalRelayCharacterBanExcel {
+	SeasonGroupId: long; // index 0x0
+	CharacterId: long; // index 0x1
+}
+
+table TacticalRelaySeasonManageExcel {
+	SeasonId: long; // index 0x0
+	SeasonName: string; // index 0x1
+	SeasonStartDate: string; // index 0x2
+	EndNoteLabelStartDate: string; // index 0x3
+	SeasonEndDate: string; // index 0x4
+	PrevSeasonId: long; // index 0x5
+	SeasonRankStillCounting: int; // index 0x6
+}
+
+table TacticalRelayStageExcel {
+	Id: long; // index 0x0
+	Name: string; // index 0x1
+	SeasonId: long; // index 0x2
+	StageType: TacticalRelayStageType; // index 0x3
+	StageNumber: string; // index 0x4
+	StageDifficulty: Difficulty; // index 0x5
+	WavesPerSections: [int]; // index 0x6
+	BattleDuration: long; // index 0x7
+	RecommandLevel: int; // index 0x8
+	RecommandLevelGapForGuide: int; // index 0x9
+	MinEquipmentTierForGuide: [long]; // index 0xA
+	MinSkillLevelForGuide: [long]; // index 0xB
+	PrevStageId: long; // index 0xC
+	GroundID: long; // index 0xD
+	StageTopography: StageTopography; // index 0xE
+	EnemyArmorType: ArmorType; // index 0xF
+	EnemySubArmorType: ArmorType; // index 0x10
+	StageEnterCostType: ParcelType; // index 0x11
+	StageEnterCostId: long; // index 0x12
+	StageEnterCostAmount: int; // index 0x13
+	TacticRewardExp: long; // index 0x14
+	StageRewardIdEgo: long; // index 0x15
+	StageRewardIdConscious: long; // index 0x16
+	StageRewardIdUnconscious: long; // index 0x17
+	StageRewardLocalizePrefabId01: uint; // index 0x18
+	StageRewardLocalizePrefabId02: uint; // index 0x19
+	StageRewardLocalizePrefabId03: uint; // index 0x1A
+	EchelonCount: int; // index 0x1B
+	ApcSlotDefineId: long; // index 0x1C
+	FavorCollectionScoreBonusId: long; // index 0x1D
+	EchelonExtensionType: EchelonExtensionType; // index 0x1E
+	AssistSlot: int; // index 0x1F
+	StageHint: uint; // index 0x20
+	WaveInfoTipIconPath: [string]; // index 0x21
+	WaveInfoTipLocalizeEtcId: [uint]; // index 0x22
+}
+
+table TacticalRelayStageRewardExcel {
+	GroupId: long; // index 0x0
+	RewardTag: RewardTag; // index 0x1
+	ClearWave: int; // index 0x2
+	RewardProb: int; // index 0x3
+	RewardParcelType: ParcelType; // index 0x4
+	RewardId: long; // index 0x5
+	RewardAmount: int; // index 0x6
+	IsDisplayed: bool; // index 0x7
+}
+
 table TacticalSupportSystemExcel {
 	Id: long; // index 0x0
 	SummonedTime: long; // index 0x1
@@ -12977,7 +13908,9 @@ table TerrainAdaptationFactorExcel {
 	AccuracyFactor: long; // index 0x4
 	DodgeFactor: long; // index 0x5
 	AttackPowerFactor: long; // index 0x6
-	TerrainFactorDescription: string; // index 0x7
+	TerrainFactorDescription01: string; // index 0x7
+	TerrainFactorDescription02: string; // index 0x8
+	TerrainFactorDescription03: string; // index 0x9
 }
 
 table TimeAttackDungeonExcel {
@@ -13097,7 +14030,19 @@ table VideoExcel {
 	SoundVolume: [float]; // index 0x5
 }
 
-table Video_GlobalExcel {
+table Video_Global_JPExcel {
+	VideoId: long; // index 0x0
+	VideoPathKr: string; // index 0x1
+	VideoTeenPathKr: string; // index 0x2
+	VideoPathTh: string; // index 0x3
+	VideoTeenPathTh: string; // index 0x4
+	VideoPathTw: string; // index 0x5
+	VideoTeenPathTw: string; // index 0x6
+	VideoPathEn: string; // index 0x7
+	VideoTeenPathEn: string; // index 0x8
+}
+
+table Video_Global_KRExcel {
 	VideoId: long; // index 0x0
 	VideoPathKr: string; // index 0x1
 	VideoTeenPathKr: string; // index 0x2
